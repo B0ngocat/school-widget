@@ -1,17 +1,62 @@
 {
-  "generated_at": "2026-11-29T21:39:18-05:00",
-  "date": "2026-11-29",
+  "generated_at": "2026-11-30T12:17:53-05:00",
+  "date": "2026-11-30",
   "window": {
-    "from": "2026-11-22",
-    "to": "2026-11-30"
+    "from": "2026-11-23",
+    "to": "2026-12-01"
   },
   "items": [
+    {
+      "id": "8664419659",
+      "title": "3.4 HW3",
+      "course": "Calc",
+      "type": "homework",
+      "due": "2026-11-30T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
     {
       "id": "8486278876",
       "title": "Cut your dragster",
       "course": "Eng",
       "type": "homework",
       "due": "2026-11-30T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8664593088",
+      "title": "Breakout Buddies #3: Comparative Essay Boot Camp",
+      "course": "English",
+      "type": "homework",
+      "due": "2026-12-01T15:30:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8486278887",
+      "title": "Sand the dragster",
+      "course": "Eng",
+      "type": "homework",
+      "due": "2026-12-01T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8644562925",
+      "title": "Literary Lens Workbook 2.0 - Choice Read",
+      "course": "English",
+      "type": "homework",
+      "due": "2026-12-01T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8503224792",
+      "title": "HW 6.1",
+      "course": "Stats",
+      "type": "homework",
+      "due": "2026-12-01T23:59:00-05:00",
       "status": "not_submitted",
       "isOverdue": false
     }

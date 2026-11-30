@@ -294,7 +294,12 @@ async function buildWidget() {
     .filter((it) => !Number.isNaN(it.dueDate.getTime()))
     .sort((a, b) => a.dueDate - b.dueDate);
 
-  const overdue = items.filter((it) => it.dueDate < now);
+  // Overdue means confirmed-unsubmitted work past its due time. Items with
+  // status "unknown" are in-class tests/quizzes or classwork already done
+  // in class — they must never show as overdue, even after their due time
+  // passes. The feed can hold them as same-day reminders, and the old
+  // clock-only check flipped them to OVERDUE and left them there for days.
+  const overdue = items.filter((it) => it.status === 'not_submitted' && it.dueDate < now);
   const today = items.filter((it) => it.dueDate >= now && sameDay(it.dueDate, now));
   const upcoming = items.filter((it) => it.dueDate >= now && !sameDay(it.dueDate, now));
 
