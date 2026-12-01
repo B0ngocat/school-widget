@@ -1,20 +1,11 @@
 {
-  "generated_at": "2026-11-30T13:39:17-05:00",
-  "date": "2026-11-30",
+  "generated_at": "2026-12-01T05:39:15-05:00",
+  "date": "2026-12-01",
   "window": {
-    "from": "2026-11-23",
-    "to": "2026-12-01"
+    "from": "2026-11-24",
+    "to": "2026-12-02"
   },
   "items": [
-    {
-      "id": "8664419659",
-      "title": "3.4 HW3",
-      "course": "Calc",
-      "type": "homework",
-      "due": "2026-11-30T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
     {
       "id": "8486278876",
       "title": "Cut your dragster",
@@ -22,7 +13,7 @@
       "type": "homework",
       "due": "2026-11-30T23:59:00-05:00",
       "status": "not_submitted",
-      "isOverdue": false
+      "isOverdue": true
     },
     {
       "id": "8664593088",
@@ -43,21 +34,39 @@
       "isOverdue": false
     },
     {
-      "id": "8644562925",
-      "title": "Literary Lens Workbook 2.0 - Choice Read",
+      "id": "8664600345",
+      "title": "Comparative Essay Outline",
       "course": "English",
       "type": "homework",
-      "due": "2026-12-01T23:59:00-05:00",
+      "due": "2026-12-02T15:30:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8486278943",
+      "title": "Paint your dragster",
+      "course": "Eng",
+      "type": "homework",
+      "due": "2026-12-02T23:59:00-05:00",
       "status": "not_submitted",
       "isOverdue": false
     },
     {
-      "id": "8503224792",
-      "title": "HW 6.1",
+      "id": "8503224947",
+      "title": "HW 6.2",
       "course": "Stats",
       "type": "homework",
-      "due": "2026-12-01T23:59:00-05:00",
+      "due": "2026-12-02T23:59:00-05:00",
       "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8663322227",
+      "title": "Quiz: Skills Quiz Unit 5",
+      "course": "WH",
+      "type": "quiz",
+      "due": "2026-12-02T23:59:00-05:00",
+      "status": "unknown",
       "isOverdue": false
     }
   ]
