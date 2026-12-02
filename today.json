@@ -1,20 +1,11 @@
 {
-  "generated_at": "2026-12-01T05:39:15-05:00",
-  "date": "2026-12-01",
+  "generated_at": "2026-12-02T05:39:18-05:00",
+  "date": "2026-12-02",
   "window": {
-    "from": "2026-11-24",
-    "to": "2026-12-02"
+    "from": "2026-11-25",
+    "to": "2026-12-03"
   },
   "items": [
-    {
-      "id": "8486278876",
-      "title": "Cut your dragster",
-      "course": "Eng",
-      "type": "homework",
-      "due": "2026-11-30T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": true
-    },
     {
       "id": "8664593088",
       "title": "Breakout Buddies #3: Comparative Essay Boot Camp",
@@ -22,16 +13,7 @@
       "type": "homework",
       "due": "2026-12-01T15:30:00-05:00",
       "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8486278887",
-      "title": "Sand the dragster",
-      "course": "Eng",
-      "type": "homework",
-      "due": "2026-12-01T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
+      "isOverdue": true
     },
     {
       "id": "8664600345",
@@ -52,6 +34,15 @@
       "isOverdue": false
     },
     {
+      "id": "8666721928",
+      "title": "Escribir un ensayo: 1. la tesis",
+      "course": "Spanish",
+      "type": "homework",
+      "due": "2026-12-02T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
       "id": "8503224947",
       "title": "HW 6.2",
       "course": "Stats",
@@ -66,6 +57,60 @@
       "course": "WH",
       "type": "quiz",
       "due": "2026-12-02T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8486278958",
+      "title": "Dragster - Final Picture",
+      "course": "Eng",
+      "type": "homework",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8664604462",
+      "title": "Comparative Essay #1",
+      "course": "English",
+      "type": "homework",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8666872801",
+      "title": "Escribir un ensayo: 2. La introducción y la conclusión",
+      "course": "Spanish",
+      "type": "homework",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "ext-8666634264",
+      "title": "Lectura: Fin de la pobreza",
+      "course": "Spanish",
+      "type": "homework",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8503225065",
+      "title": "QUIZ Random Variables and Probability Distributions",
+      "course": "Stats",
+      "type": "quiz",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8506178289",
+      "title": "3.1-3.6 Test",
+      "course": "Calc",
+      "type": "test",
+      "due": "2026-12-03T23:59:59-05:00",
       "status": "unknown",
       "isOverdue": false
     }
