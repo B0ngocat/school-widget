@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-02T21:39:17-05:00",
-  "date": "2026-12-02",
+  "generated_at": "2026-12-03T05:39:14-05:00",
+  "date": "2026-12-03",
   "window": {
-    "from": "2026-11-25",
-    "to": "2026-12-03"
+    "from": "2026-11-26",
+    "to": "2026-12-04"
   },
   "items": [
     {
@@ -13,25 +13,7 @@
       "type": "homework",
       "due": "2026-12-02T23:59:00-05:00",
       "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8486278470",
-      "title": "Science Fair Presentation",
-      "course": "Eng",
-      "type": "homework",
-      "due": "2026-12-02T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8663322227",
-      "title": "Quiz: Skills Quiz Unit 5",
-      "course": "WH",
-      "type": "quiz",
-      "due": "2026-12-02T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
+      "isOverdue": true
     },
     {
       "id": "8669289379",
@@ -103,6 +85,42 @@
       "type": "test",
       "due": "2026-12-03T23:59:59-05:00",
       "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8486278974",
+      "title": "Dragster - Race Day",
+      "course": "Eng",
+      "type": "homework",
+      "due": "2026-12-04T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8664612503",
+      "title": "Writing Revision Workshop",
+      "course": "English",
+      "type": "homework",
+      "due": "2026-12-04T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8666925315",
+      "title": "Escribir un ensayo: 3. Párrafos del cuerpo",
+      "course": "Spanish",
+      "type": "homework",
+      "due": "2026-12-04T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8666443853",
+      "title": "5.8 Exit Ticket",
+      "course": "WH",
+      "type": "homework",
+      "due": "2026-12-04T23:59:00-05:00",
+      "status": "not_submitted",
       "isOverdue": false
     }
   ]
