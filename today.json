@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:39:14-05:00",
+  "generated_at": "2026-12-03T13:39:15-05:00",
   "date": "2026-12-03",
   "window": {
     "from": "2026-11-26",
@@ -22,6 +22,15 @@
       "type": "homework",
       "due": "2026-12-03T23:59:00-05:00",
       "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8670003024",
+      "title": "HW: second RBCA problem in notes",
+      "course": "Chem",
+      "type": "homework",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "unknown",
       "isOverdue": false
     },
     {
