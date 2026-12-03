@@ -1,29 +1,11 @@
 {
-  "generated_at": "2026-12-02T05:39:18-05:00",
+  "generated_at": "2026-12-02T21:39:17-05:00",
   "date": "2026-12-02",
   "window": {
     "from": "2026-11-25",
     "to": "2026-12-03"
   },
   "items": [
-    {
-      "id": "8664593088",
-      "title": "Breakout Buddies #3: Comparative Essay Boot Camp",
-      "course": "English",
-      "type": "homework",
-      "due": "2026-12-01T15:30:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": true
-    },
-    {
-      "id": "8664600345",
-      "title": "Comparative Essay Outline",
-      "course": "English",
-      "type": "homework",
-      "due": "2026-12-02T15:30:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "8486278943",
       "title": "Paint your dragster",
@@ -34,21 +16,12 @@
       "isOverdue": false
     },
     {
-      "id": "8666721928",
-      "title": "Escribir un ensayo: 1. la tesis",
-      "course": "Spanish",
+      "id": "8486278470",
+      "title": "Science Fair Presentation",
+      "course": "Eng",
       "type": "homework",
       "due": "2026-12-02T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8503224947",
-      "title": "HW 6.2",
-      "course": "Stats",
-      "type": "homework",
-      "due": "2026-12-02T23:59:00-05:00",
-      "status": "not_submitted",
+      "status": "unknown",
       "isOverdue": false
     },
     {
@@ -58,6 +31,15 @@
       "type": "quiz",
       "due": "2026-12-02T23:59:00-05:00",
       "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8669289379",
+      "title": "Review HW1",
+      "course": "Calc",
+      "type": "homework",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "not_submitted",
       "isOverdue": false
     },
     {
@@ -94,6 +76,15 @@
       "type": "homework",
       "due": "2026-12-03T23:59:00-05:00",
       "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8668871471",
+      "title": "Chapter 1 Review",
+      "course": "Stats",
+      "type": "homework",
+      "due": "2026-12-03T23:59:00-05:00",
+      "status": "not_submitted",
       "isOverdue": false
     },
     {
