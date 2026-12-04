@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:39:15-05:00",
+  "generated_at": "2026-12-03T21:39:24-05:00",
   "date": "2026-12-03",
   "window": {
     "from": "2026-11-26",
@@ -49,15 +49,6 @@
       "type": "homework",
       "due": "2026-12-03T23:59:00-05:00",
       "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8666872801",
-      "title": "Escribir un ensayo: 2. La introducción y la conclusión",
-      "course": "Spanish",
-      "type": "homework",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "not_submitted",
       "isOverdue": false
     },
     {
