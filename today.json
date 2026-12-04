@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T21:39:24-05:00",
-  "date": "2026-12-03",
+  "generated_at": "2026-12-04T05:39:17-05:00",
+  "date": "2026-12-04",
   "window": {
-    "from": "2026-11-26",
-    "to": "2026-12-04"
+    "from": "2026-11-27",
+    "to": "2026-12-05"
   },
   "items": [
     {
@@ -22,70 +22,7 @@
       "type": "homework",
       "due": "2026-12-03T23:59:00-05:00",
       "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8670003024",
-      "title": "HW: second RBCA problem in notes",
-      "course": "Chem",
-      "type": "homework",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8486278958",
-      "title": "Dragster - Final Picture",
-      "course": "Eng",
-      "type": "homework",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8664604462",
-      "title": "Comparative Essay #1",
-      "course": "English",
-      "type": "homework",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "ext-8666634264",
-      "title": "Lectura: Fin de la pobreza",
-      "course": "Spanish",
-      "type": "homework",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8668871471",
-      "title": "Chapter 1 Review",
-      "course": "Stats",
-      "type": "homework",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8503225065",
-      "title": "QUIZ Random Variables and Probability Distributions",
-      "course": "Stats",
-      "type": "quiz",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8506178289",
-      "title": "3.1-3.6 Test",
-      "course": "Calc",
-      "type": "test",
-      "due": "2026-12-03T23:59:59-05:00",
-      "status": "unknown",
-      "isOverdue": false
+      "isOverdue": true
     },
     {
       "id": "8486278974",
@@ -94,15 +31,6 @@
       "type": "homework",
       "due": "2026-12-04T23:59:00-05:00",
       "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8664612503",
-      "title": "Writing Revision Workshop",
-      "course": "English",
-      "type": "homework",
-      "due": "2026-12-04T23:59:00-05:00",
-      "status": "not_submitted",
       "isOverdue": false
     },
     {
