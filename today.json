@@ -1,18 +1,27 @@
 {
-  "generated_at": "2026-12-04T21:39:17-05:00",
-  "date": "2026-12-04",
+  "generated_at": "2026-12-05T05:39:18-05:00",
+  "date": "2026-12-05",
   "window": {
-    "from": "2026-11-27",
-    "to": "2026-12-05"
+    "from": "2026-11-28",
+    "to": "2026-12-06"
   },
   "items": [
     {
-      "id": "8666925315",
-      "title": "Escribir un ensayo: 3. Párrafos del cuerpo",
-      "course": "Spanish",
+      "id": "8669298441",
+      "title": "Review HW2",
+      "course": "Calc",
       "type": "homework",
-      "due": "2026-12-04T23:59:00-05:00",
-      "status": "unknown",
+      "due": "2026-12-06T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8668874578",
+      "title": "Chapter 2 Review",
+      "course": "Stats",
+      "type": "homework",
+      "due": "2026-12-06T23:59:00-05:00",
+      "status": "not_submitted",
       "isOverdue": false
     }
   ]
