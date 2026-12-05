@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T05:39:17-05:00",
+  "generated_at": "2026-12-04T21:39:17-05:00",
   "date": "2026-12-04",
   "window": {
     "from": "2026-11-27",
@@ -7,48 +7,12 @@
   },
   "items": [
     {
-      "id": "8486278943",
-      "title": "Paint your dragster",
-      "course": "Eng",
-      "type": "homework",
-      "due": "2026-12-02T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": true
-    },
-    {
-      "id": "8669289379",
-      "title": "Review HW1",
-      "course": "Calc",
-      "type": "homework",
-      "due": "2026-12-03T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": true
-    },
-    {
-      "id": "8486278974",
-      "title": "Dragster - Race Day",
-      "course": "Eng",
-      "type": "homework",
-      "due": "2026-12-04T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
       "id": "8666925315",
       "title": "Escribir un ensayo: 3. Párrafos del cuerpo",
       "course": "Spanish",
       "type": "homework",
       "due": "2026-12-04T23:59:00-05:00",
       "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8666443853",
-      "title": "5.8 Exit Ticket",
-      "course": "WH",
-      "type": "homework",
-      "due": "2026-12-04T23:59:00-05:00",
-      "status": "not_submitted",
       "isOverdue": false
     }
   ]
