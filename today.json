@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T21:39:21-05:00",
-  "date": "2026-12-05",
+  "generated_at": "2026-12-06T05:39:17-05:00",
+  "date": "2026-12-06",
   "window": {
-    "from": "2026-11-28",
-    "to": "2026-12-06"
+    "from": "2026-11-29",
+    "to": "2026-12-07"
   },
   "items": [
     {
@@ -21,6 +21,60 @@
       "course": "Stats",
       "type": "homework",
       "due": "2026-12-06T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8664617736",
+      "title": "Comparative Essay #2",
+      "course": "English",
+      "type": "homework",
+      "due": "2026-12-07T15:30:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8670100859",
+      "title": "Review HW3",
+      "course": "Calc",
+      "type": "homework",
+      "due": "2026-12-07T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8672670629",
+      "title": "QUIZ: U4C8",
+      "course": "Chem",
+      "type": "quiz",
+      "due": "2026-12-07T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "ext-8671361234",
+      "title": "EdPuzzle: Intro to Thermochemistry",
+      "course": "Chem",
+      "type": "homework",
+      "due": "2026-12-07T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8668875349",
+      "title": "Chapter 3 Review",
+      "course": "Stats",
+      "type": "homework",
+      "due": "2026-12-07T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8669011676",
+      "title": "Exit Ticket 5.9",
+      "course": "WH",
+      "type": "homework",
+      "due": "2026-12-07T23:59:00-05:00",
       "status": "not_submitted",
       "isOverdue": false
     }
