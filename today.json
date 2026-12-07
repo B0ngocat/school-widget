@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:39:22-05:00",
+  "generated_at": "2026-12-07T13:39:14-05:00",
   "date": "2026-12-07",
   "window": {
     "from": "2026-11-30",
@@ -25,12 +25,12 @@
       "isOverdue": false
     },
     {
-      "id": "ext-8671361234",
-      "title": "EdPuzzle: Intro to Thermochemistry",
-      "course": "Chem",
+      "id": "8674258447",
+      "title": "Binomial Distributions HW",
+      "course": "Stats",
       "type": "homework",
       "due": "2026-12-07T23:59:00-05:00",
-      "status": "unknown",
+      "status": "not_submitted",
       "isOverdue": false
     },
     {
@@ -43,12 +43,12 @@
       "isOverdue": false
     },
     {
-      "id": "8669011676",
-      "title": "Exit Ticket 5.9",
-      "course": "WH",
+      "id": "8674661638",
+      "title": "Investigación Paso 1 y paso 2",
+      "course": "Spanish",
       "type": "homework",
-      "due": "2026-12-07T23:59:00-05:00",
-      "status": "not_submitted",
+      "due": "2026-12-07T23:59:59-05:00",
+      "status": "unknown",
       "isOverdue": false
     },
     {
