@@ -1,29 +1,11 @@
 {
-  "generated_at": "2026-12-07T21:39:16-05:00",
-  "date": "2026-12-07",
+  "generated_at": "2026-12-08T05:39:17-05:00",
+  "date": "2026-12-08",
   "window": {
-    "from": "2026-11-30",
-    "to": "2026-12-08"
+    "from": "2026-12-01",
+    "to": "2026-12-09"
   },
   "items": [
-    {
-      "id": "8672670629",
-      "title": "QUIZ: U4C8",
-      "course": "Chem",
-      "type": "quiz",
-      "due": "2026-12-07T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8674661638",
-      "title": "Investigación Paso 1 y paso 2",
-      "course": "Spanish",
-      "type": "homework",
-      "due": "2026-12-07T23:59:59-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "8670102439",
       "title": "Review HW4",
@@ -58,6 +40,60 @@
       "type": "homework",
       "due": "2026-12-08T23:59:00-05:00",
       "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8664617736",
+      "title": "Comparative Literary Analysis Essay",
+      "course": "English",
+      "type": "homework",
+      "due": "2026-12-09T11:45:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8486279460",
+      "title": "Build your robot",
+      "course": "Eng",
+      "type": "homework",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8513674621",
+      "title": "Midterm Parte 1: Research due- Portafolio",
+      "course": "Spanish",
+      "type": "test",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8668878301",
+      "title": "Chapter 5 Review",
+      "course": "Stats",
+      "type": "homework",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8668881317",
+      "title": "Chapter 6 Review",
+      "course": "Stats",
+      "type": "homework",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8666256723",
+      "title": "Test: Unit V",
+      "course": "WH",
+      "type": "test",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "unknown",
       "isOverdue": false
     }
   ]
