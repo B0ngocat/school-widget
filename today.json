@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:39:17-05:00",
+  "generated_at": "2026-12-08T13:39:18-05:00",
   "date": "2026-12-08",
   "window": {
     "from": "2026-12-01",
@@ -16,6 +16,15 @@
       "isOverdue": false
     },
     {
+      "id": "8675843998",
+      "title": "Practice Hess Law and Enthalpy (Digital)",
+      "course": "Chem",
+      "type": "homework",
+      "due": "2026-12-08T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
       "id": "8486278974",
       "title": "Dragster - Race Day",
       "course": "Eng",
@@ -25,12 +34,12 @@
       "isOverdue": false
     },
     {
-      "id": "8664612503",
-      "title": "Writing Week Workshop & Reflection",
-      "course": "English",
+      "id": "8676547394",
+      "title": "Investigación paso 3 y paso 4",
+      "course": "Spanish",
       "type": "homework",
       "due": "2026-12-08T23:59:00-05:00",
-      "status": "not_submitted",
+      "status": "unknown",
       "isOverdue": false
     },
     {
@@ -43,12 +52,21 @@
       "isOverdue": false
     },
     {
-      "id": "8664617736",
-      "title": "Comparative Literary Analysis Essay",
-      "course": "English",
+      "id": "8675886142",
+      "title": "Review HW 11( Optimization)",
+      "course": "Calc",
       "type": "homework",
-      "due": "2026-12-09T11:45:00-05:00",
-      "status": "unknown",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8675874255",
+      "title": "Review HW5",
+      "course": "Calc",
+      "type": "homework",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "not_submitted",
       "isOverdue": false
     },
     {
