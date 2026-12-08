@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:39:14-05:00",
+  "generated_at": "2026-12-07T21:39:16-05:00",
   "date": "2026-12-07",
   "window": {
     "from": "2026-11-30",
@@ -7,39 +7,12 @@
   },
   "items": [
     {
-      "id": "8670100859",
-      "title": "Review HW3",
-      "course": "Calc",
-      "type": "homework",
-      "due": "2026-12-07T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
       "id": "8672670629",
       "title": "QUIZ: U4C8",
       "course": "Chem",
       "type": "quiz",
       "due": "2026-12-07T23:59:00-05:00",
       "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8674258447",
-      "title": "Binomial Distributions HW",
-      "course": "Stats",
-      "type": "homework",
-      "due": "2026-12-07T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8668875349",
-      "title": "Chapter 3 Review",
-      "course": "Stats",
-      "type": "homework",
-      "due": "2026-12-07T23:59:00-05:00",
-      "status": "not_submitted",
       "isOverdue": false
     },
     {
