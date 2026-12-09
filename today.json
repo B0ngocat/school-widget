@@ -1,20 +1,11 @@
 {
-  "generated_at": "2026-12-09T05:39:22-05:00",
+  "generated_at": "2026-12-09T13:39:18-05:00",
   "date": "2026-12-09",
   "window": {
     "from": "2026-12-02",
     "to": "2026-12-10"
   },
   "items": [
-    {
-      "id": "8675843998",
-      "title": "Practice Hess Law and Enthalpy (Digital)",
-      "course": "Chem",
-      "type": "homework",
-      "due": "2026-12-08T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": true
-    },
     {
       "id": "8675886142",
       "title": "Review HW 11( Optimization)",
@@ -63,6 +54,15 @@
     {
       "id": "8668881317",
       "title": "Chapter 6 Review",
+      "course": "Stats",
+      "type": "homework",
+      "due": "2026-12-09T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8677296200",
+      "title": "Random Variables and Probability Distributions Circuit",
       "course": "Stats",
       "type": "homework",
       "due": "2026-12-09T23:59:00-05:00",
@@ -125,7 +125,7 @@
     },
     {
       "id": "8503225467",
-      "title": "TEST Probability, Random Variables, & Probability Distributions",
+      "title": "TEST Random Variables, & Probability Distributions",
       "course": "Stats",
       "type": "test",
       "due": "2026-12-10T23:59:00-05:00",
