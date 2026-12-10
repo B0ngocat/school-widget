@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:39:23-05:00",
+  "generated_at": "2026-12-10T13:39:21-05:00",
   "date": "2026-12-10",
   "window": {
     "from": "2026-12-03",
@@ -22,15 +22,6 @@
       "type": "test",
       "due": "2026-12-10T23:59:00-05:00",
       "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8675875545",
-      "title": "Review HW6",
-      "course": "Calc",
-      "type": "homework",
-      "due": "2026-12-10T23:59:00-05:00",
-      "status": "not_submitted",
       "isOverdue": false
     },
     {
@@ -61,20 +52,20 @@
       "isOverdue": false
     },
     {
-      "id": "8666407557",
-      "title": "Unification",
-      "course": "WH",
+      "id": "8679330232",
+      "title": "Unit 6 Random Variables More Review (Thursday Classwork)",
+      "course": "Stats",
       "type": "homework",
       "due": "2026-12-10T23:59:00-05:00",
       "status": "not_submitted",
       "isOverdue": false
     },
     {
-      "id": "8677228986",
-      "title": "Literary Adaptation Expo: A Choose-Your-Own Adventure QUIZ",
-      "course": "English",
-      "type": "quiz",
-      "due": "2026-12-11T11:45:00-05:00",
+      "id": "8666407557",
+      "title": "Unification",
+      "course": "WH",
+      "type": "homework",
+      "due": "2026-12-10T23:59:00-05:00",
       "status": "not_submitted",
       "isOverdue": false
     },
