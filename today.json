@@ -1,29 +1,11 @@
 {
-  "generated_at": "2026-12-09T21:39:17-05:00",
-  "date": "2026-12-09",
+  "generated_at": "2026-12-10T05:39:23-05:00",
+  "date": "2026-12-10",
   "window": {
-    "from": "2026-12-02",
-    "to": "2026-12-10"
+    "from": "2026-12-03",
+    "to": "2026-12-11"
   },
   "items": [
-    {
-      "id": "8675886142",
-      "title": "Review HW 11( Optimization)",
-      "course": "Calc",
-      "type": "homework",
-      "due": "2026-12-09T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8675874255",
-      "title": "Review HW5",
-      "course": "Calc",
-      "type": "homework",
-      "due": "2026-12-09T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
     {
       "id": "8486279460",
       "title": "Build your robot",
@@ -31,43 +13,7 @@
       "type": "homework",
       "due": "2026-12-09T23:59:00-05:00",
       "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8513674621",
-      "title": "Midterm Parte 1: Research due- Portafolio",
-      "course": "Spanish",
-      "type": "test",
-      "due": "2026-12-09T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8668878301",
-      "title": "Chapter 5 Review",
-      "course": "Stats",
-      "type": "homework",
-      "due": "2026-12-09T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8668881317",
-      "title": "Chapter 6 Review",
-      "course": "Stats",
-      "type": "homework",
-      "due": "2026-12-09T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8666256723",
-      "title": "Test: Unit V",
-      "course": "WH",
-      "type": "test",
-      "due": "2026-12-09T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
+      "isOverdue": true
     },
     {
       "id": "8676129133",
@@ -121,6 +67,42 @@
       "type": "homework",
       "due": "2026-12-10T23:59:00-05:00",
       "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8677228986",
+      "title": "Literary Adaptation Expo: A Choose-Your-Own Adventure QUIZ",
+      "course": "English",
+      "type": "quiz",
+      "due": "2026-12-11T11:45:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8513674631",
+      "title": "Midterm- Parte 3: Ensayo",
+      "course": "Spanish",
+      "type": "test",
+      "due": "2026-12-11T15:30:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8486279474",
+      "title": "Code and Test your Robot",
+      "course": "Eng",
+      "type": "test",
+      "due": "2026-12-11T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8503225467",
+      "title": "TEST Random Variables, & Probability Distributions",
+      "course": "Stats",
+      "type": "test",
+      "due": "2026-12-11T23:59:00-05:00",
+      "status": "unknown",
       "isOverdue": false
     }
   ]
