@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T13:39:21-05:00",
+  "generated_at": "2026-12-10T21:39:17-05:00",
   "date": "2026-12-10",
   "window": {
     "from": "2026-12-03",
@@ -31,42 +31,6 @@
       "type": "test",
       "due": "2026-12-10T23:59:00-05:00",
       "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8671733117",
-      "title": "Hoja de referencia",
-      "course": "Spanish",
-      "type": "homework",
-      "due": "2026-12-10T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8513674491",
-      "title": "NSE Registration Due",
-      "course": "Spanish",
-      "type": "homework",
-      "due": "2026-12-10T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8679330232",
-      "title": "Unit 6 Random Variables More Review (Thursday Classwork)",
-      "course": "Stats",
-      "type": "homework",
-      "due": "2026-12-10T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
-      "id": "8666407557",
-      "title": "Unification",
-      "course": "WH",
-      "type": "homework",
-      "due": "2026-12-10T23:59:00-05:00",
-      "status": "not_submitted",
       "isOverdue": false
     },
     {
