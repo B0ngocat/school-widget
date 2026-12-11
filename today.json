@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T21:39:17-05:00",
-  "date": "2026-12-10",
+  "generated_at": "2026-12-11T05:39:27-05:00",
+  "date": "2026-12-11",
   "window": {
-    "from": "2026-12-03",
-    "to": "2026-12-11"
+    "from": "2026-12-04",
+    "to": "2026-12-12"
   },
   "items": [
     {
@@ -14,24 +14,6 @@
       "due": "2026-12-09T23:59:00-05:00",
       "status": "not_submitted",
       "isOverdue": true
-    },
-    {
-      "id": "8676129133",
-      "title": "AP Calc Cumulative Test",
-      "course": "Calc",
-      "type": "test",
-      "due": "2026-12-10T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8672670983",
-      "title": "TEST: U4C8 Quantities in Chemical Rxns",
-      "course": "Chem",
-      "type": "test",
-      "due": "2026-12-10T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
     },
     {
       "id": "8513674631",
