@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-11T21:39:19-05:00",
-  "date": "2026-12-11",
+  "generated_at": "2026-12-12T05:39:17-05:00",
+  "date": "2026-12-12",
   "window": {
-    "from": "2026-12-04",
-    "to": "2026-12-12"
+    "from": "2026-12-05",
+    "to": "2026-12-13"
   },
   "items": [
     {
@@ -25,21 +25,12 @@
       "isOverdue": true
     },
     {
-      "id": "8486279474",
-      "title": "Code and Test your Robot",
-      "course": "Eng",
-      "type": "test",
-      "due": "2026-12-11T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
-    {
-      "id": "8503225467",
-      "title": "TEST Random Variables, & Probability Distributions",
-      "course": "Stats",
-      "type": "test",
-      "due": "2026-12-11T23:59:00-05:00",
-      "status": "unknown",
+      "id": "8675878251",
+      "title": "Review HW7 + HW8",
+      "course": "Calc",
+      "type": "homework",
+      "due": "2026-12-13T23:59:00-05:00",
+      "status": "not_submitted",
       "isOverdue": false
     }
   ]
