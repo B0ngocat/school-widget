@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12T21:39:22-05:00",
-  "date": "2026-12-12",
+  "generated_at": "2026-12-13T05:39:17-05:00",
+  "date": "2026-12-13",
   "window": {
-    "from": "2026-12-05",
-    "to": "2026-12-13"
+    "from": "2026-12-06",
+    "to": "2026-12-14"
   },
   "items": [
     {
@@ -30,6 +30,15 @@
       "course": "Calc",
       "type": "homework",
       "due": "2026-12-13T23:59:00-05:00",
+      "status": "not_submitted",
+      "isOverdue": false
+    },
+    {
+      "id": "8675880257",
+      "title": "Review HW9 + HW10",
+      "course": "Calc",
+      "type": "homework",
+      "due": "2026-12-14T23:59:00-05:00",
       "status": "not_submitted",
       "isOverdue": false
     }
