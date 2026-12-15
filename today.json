@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14T21:39:19-05:00",
-  "date": "2026-12-14",
+  "generated_at": "2026-12-15T05:39:18-05:00",
+  "date": "2026-12-15",
   "window": {
-    "from": "2026-12-07",
-    "to": "2026-12-15"
+    "from": "2026-12-08",
+    "to": "2026-12-16"
   },
   "items": [
     {
@@ -23,15 +23,6 @@
       "due": "2026-12-11T15:30:00-05:00",
       "status": "not_submitted",
       "isOverdue": true
-    },
-    {
-      "id": "8683138355",
-      "title": "Practice Test",
-      "course": "Stats",
-      "type": "test",
-      "due": "2026-12-14T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
     },
     {
       "id": "8683750625",
