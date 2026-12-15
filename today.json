@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:39:16-05:00",
+  "generated_at": "2026-12-14T21:39:19-05:00",
   "date": "2026-12-14",
   "window": {
     "from": "2026-12-07",
@@ -25,20 +25,20 @@
       "isOverdue": true
     },
     {
-      "id": "8675880257",
-      "title": "Review HW9 + HW10",
-      "course": "Calc",
-      "type": "homework",
-      "due": "2026-12-14T23:59:00-05:00",
-      "status": "not_submitted",
-      "isOverdue": false
-    },
-    {
       "id": "8683138355",
       "title": "Practice Test",
       "course": "Stats",
       "type": "test",
       "due": "2026-12-14T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "8683750625",
+      "title": "Review Day #2",
+      "course": "English",
+      "type": "homework",
+      "due": "2026-12-15T15:30:00-05:00",
       "status": "unknown",
       "isOverdue": false
     }
