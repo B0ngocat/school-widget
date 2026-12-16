@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T13:39:17-05:00",
+  "generated_at": "2026-12-15T21:39:24-05:00",
   "date": "2026-12-15",
   "window": {
     "from": "2026-12-08",
@@ -14,15 +14,6 @@
       "due": "2026-12-11T15:30:00-05:00",
       "status": "not_submitted",
       "isOverdue": true
-    },
-    {
-      "id": "8683750625",
-      "title": "Review Day #2",
-      "course": "English",
-      "type": "homework",
-      "due": "2026-12-15T15:30:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
     }
   ]
 }
