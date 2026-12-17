@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:39:30-05:00",
+  "generated_at": "2026-12-17T13:39:31-05:00",
   "date": "2026-12-17",
   "window": {
     "from": "2026-12-10",
@@ -14,15 +14,6 @@
       "due": "2026-12-11T15:30:00-05:00",
       "status": "not_submitted",
       "isOverdue": true
-    },
-    {
-      "id": "8662767616",
-      "title": "Ms. Cohen's Eng. II Hns. Midterm Exam 26-27",
-      "course": "English",
-      "type": "test",
-      "due": "2026-12-17T10:15:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
     }
   ]
 }
