@@ -63,7 +63,7 @@ const THEME = {
   },
 };
 
-const TYPE_LABEL = { homework: "HW", test: "TEST", quiz: "QUIZ", project: "PROJ" };
+const TYPE_LABEL = { homework: "HW", test: "TEST", quiz: "QUIZ", project: "PROJ", vacation: "VAC" };
 const CACHE_FEED = "school-widget-feed.json";
 const CACHE_WEATHER = "school-widget-weather.json";
 
@@ -230,7 +230,9 @@ function addItemRow(col, item, now, isOverdueRow) {
   const texts = row.addStack();
   texts.layoutVertically();
   addText(texts, item.title, Font.semiboldSystemFont(LAYOUT.titleSize), THEME.text, { lineLimit: 1, minScale: 0.85 });
-  const meta = isOverdueRow
+  const meta = item.type === 'vacation'
+    ? `${item.course} · ${fmtDayShort(due)}`
+    : isOverdueRow
     ? `${item.course} · was due ${fmtDayShort(due)} ${fmtTime(due)}`
     : `${item.course} · due ${fmtTime(due)}`;
   addText(texts, meta, Font.systemFont(LAYOUT.metaSize), isOverdueRow ? THEME.overdue : THEME.muted, { lineLimit: 1, minScale: 0.85 });
@@ -316,17 +318,27 @@ async function buildWidget() {
   const todayShown = today.slice(0, todayCap);
   const hidden = (overdue.length - overdueShown.length) + (today.length - todayShown.length);
 
-  if (feed && overdue.length > 0) {
+  // Vacation mode (feed.mode === 'vacation'): daily schedule rows,
+  // today first then upcoming days. No OVERDUE/DUE TODAY sections.
+  if (feed && feed.mode === 'vacation') {
+    const sched = items.filter((it) => it.dueDate >= now);
+    addText(widget, 'VACATION', Font.boldSystemFont(LAYOUT.sectionSize), THEME.accent, { lineLimit: 1 });
+    widget.addSpacer(LAYOUT.sectionGap);
+    for (const it of sched.slice(0, LAYOUT.maxTotalRows)) addItemRow(widget, it, now, false);
+    if (sched.length > LAYOUT.maxTotalRows) {
+      addText(widget, `+${sched.length - LAYOUT.maxTotalRows} more days`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
+    }
+  } else if (feed && overdue.length > 0) {
     addText(widget, `OVERDUE · ${overdue.length}`, Font.boldSystemFont(LAYOUT.sectionSize), THEME.overdue, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
     for (const it of overdueShown) addItemRow(widget, it, now, true);
   }
 
-  if (feed && today.length > 0) {
+  if (feed && feed.mode !== 'vacation' && today.length > 0) {
     addText(widget, `DUE TODAY · ${today.length}`, Font.boldSystemFont(LAYOUT.sectionSize), THEME.accent, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
     for (const it of todayShown) addItemRow(widget, it, now, false);
-  } else if (feed && overdue.length === 0) {
+  } else if (feed && feed.mode !== 'vacation' && overdue.length === 0) {
     addText(widget, "All caught up", Font.boldSystemFont(LAYOUT.emptySize), THEME.text, { lineLimit: 1 });
     widget.addSpacer(4);
     if (upcoming.length > 0) {
@@ -338,7 +350,7 @@ async function buildWidget() {
       addText(widget, "Nothing coming up.", Font.systemFont(LAYOUT.titleSize), THEME.muted, { lineLimit: 1 });
     }
   }
-  if (feed && hidden > 0) {
+  if (feed && feed.mode !== 'vacation' && hidden > 0) {
     widget.addSpacer(LAYOUT.sectionGap);
     addText(widget, `+${hidden} more`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
   }
