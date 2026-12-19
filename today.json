@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-18T21:39:17-05:00",
-  "date": "2026-12-18",
+  "generated_at": "2026-12-19T05:39:40-05:00",
+  "date": "2026-12-19",
   "mode": "vacation",
   "window": {
-    "from": "2026-12-18",
-    "to": "2026-12-25"
+    "from": "2026-12-19",
+    "to": "2026-12-26"
   },
   "items": [
-    {
-      "id": "vacation-2026-12-18",
-      "title": "Pack for the cruise",
-      "course": "Cruise",
-      "type": "vacation",
-      "due": "2026-12-18T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2026-12-19",
       "title": "Miami, sail away 5 PM",
@@ -76,6 +67,15 @@
       "course": "Cruise",
       "type": "vacation",
       "due": "2026-12-25T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "vacation-2026-12-26",
+      "title": "Miami, disembark 7 AM",
+      "course": "Cruise",
+      "type": "vacation",
+      "due": "2026-12-26T23:59:00-05:00",
       "status": "unknown",
       "isOverdue": false
     }
