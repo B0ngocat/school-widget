@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-19T21:39:23-05:00",
-  "date": "2026-12-19",
+  "generated_at": "2026-12-20T05:39:51-05:00",
+  "date": "2026-12-20",
   "mode": "vacation",
   "window": {
-    "from": "2026-12-19",
-    "to": "2026-12-26"
+    "from": "2026-12-20",
+    "to": "2026-12-27"
   },
   "items": [
-    {
-      "id": "vacation-2026-12-19",
-      "title": "Miami, sail away 5 PM",
-      "course": "Cruise",
-      "type": "vacation",
-      "due": "2026-12-19T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2026-12-20",
       "title": "Sea day",
@@ -76,6 +67,15 @@
       "course": "Cruise",
       "type": "vacation",
       "due": "2026-12-26T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "vacation-2026-12-27",
+      "title": "Winter break",
+      "course": "Break",
+      "type": "vacation",
+      "due": "2026-12-27T23:59:00-05:00",
       "status": "unknown",
       "isOverdue": false
     }
