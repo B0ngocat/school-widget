@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-20T21:39:18-05:00",
-  "date": "2026-12-20",
+  "generated_at": "2026-12-21T05:39:27-05:00",
+  "date": "2026-12-21",
   "mode": "vacation",
   "window": {
-    "from": "2026-12-20",
-    "to": "2026-12-27"
+    "from": "2026-12-21",
+    "to": "2026-12-28"
   },
   "items": [
-    {
-      "id": "vacation-2026-12-20",
-      "title": "Sea day",
-      "course": "Cruise",
-      "type": "vacation",
-      "due": "2026-12-20T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2026-12-21",
       "title": "Roatán 9 AM-6 PM",
@@ -76,6 +67,15 @@
       "course": "Break",
       "type": "vacation",
       "due": "2026-12-27T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "vacation-2026-12-28",
+      "title": "Winter break",
+      "course": "Break",
+      "type": "vacation",
+      "due": "2026-12-28T23:59:00-05:00",
       "status": "unknown",
       "isOverdue": false
     }
