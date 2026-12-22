@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-21T21:39:18-05:00",
-  "date": "2026-12-21",
+  "generated_at": "2026-12-22T05:39:32-05:00",
+  "date": "2026-12-22",
   "mode": "vacation",
   "window": {
-    "from": "2026-12-21",
-    "to": "2026-12-28"
+    "from": "2026-12-22",
+    "to": "2026-12-29"
   },
   "items": [
-    {
-      "id": "vacation-2026-12-21",
-      "title": "Roatán 9 AM-6 PM",
-      "course": "Cruise",
-      "type": "vacation",
-      "due": "2026-12-21T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2026-12-22",
       "title": "Costa Maya 8 AM-5 PM",
@@ -76,6 +67,15 @@
       "course": "Break",
       "type": "vacation",
       "due": "2026-12-28T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "vacation-2026-12-29",
+      "title": "Winter break",
+      "course": "Break",
+      "type": "vacation",
+      "due": "2026-12-29T23:59:00-05:00",
       "status": "unknown",
       "isOverdue": false
     }
