@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-23T21:39:23-05:00",
-  "date": "2026-12-23",
+  "generated_at": "2026-12-24T05:39:20-05:00",
+  "date": "2026-12-24",
   "mode": "vacation",
   "window": {
-    "from": "2026-12-23",
-    "to": "2026-12-30"
+    "from": "2026-12-24",
+    "to": "2026-12-31"
   },
   "items": [
-    {
-      "id": "vacation-2026-12-23",
-      "title": "Cozumel 9 AM-7 PM",
-      "course": "Cruise",
-      "type": "vacation",
-      "due": "2026-12-23T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2026-12-24",
       "title": "Sea day",
@@ -76,6 +67,15 @@
       "course": "Break",
       "type": "vacation",
       "due": "2026-12-30T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "vacation-2026-12-31",
+      "title": "Winter break",
+      "course": "Break",
+      "type": "vacation",
+      "due": "2026-12-31T23:59:00-05:00",
       "status": "unknown",
       "isOverdue": false
     }
