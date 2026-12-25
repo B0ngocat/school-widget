@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-24T21:39:22-05:00",
-  "date": "2026-12-24",
+  "generated_at": "2026-12-25T05:39:18-05:00",
+  "date": "2026-12-25",
   "mode": "vacation",
   "window": {
-    "from": "2026-12-24",
-    "to": "2026-12-31"
+    "from": "2026-12-25",
+    "to": "2027-01-01"
   },
   "items": [
-    {
-      "id": "vacation-2026-12-24",
-      "title": "Sea day",
-      "course": "Cruise",
-      "type": "vacation",
-      "due": "2026-12-24T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2026-12-25",
       "title": "Ocean Cay 8 AM-8 PM",
@@ -76,6 +67,15 @@
       "course": "Break",
       "type": "vacation",
       "due": "2026-12-31T23:59:00-05:00",
+      "status": "unknown",
+      "isOverdue": false
+    },
+    {
+      "id": "vacation-2027-01-01",
+      "title": "Winter break",
+      "course": "Break",
+      "type": "vacation",
+      "due": "2027-01-01T23:59:00-05:00",
       "status": "unknown",
       "isOverdue": false
     }
