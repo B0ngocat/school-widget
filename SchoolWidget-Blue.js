@@ -40,9 +40,9 @@ const LAYOUT = IS_SMALL
       titleSize: 13, metaSize: 10, labelSize: 10, emptySize: 15,
       maxToday: 2, maxOverdue: 1, maxTotalRows: 3, rowGap: 5, sectionGap: 4, headGap: 6 }
   : IS_MEDIUM
-  ? { pad: [12, 16, 10, 16], dateSize: 16, stampSize: 10, sectionSize: 11,
-      titleSize: 13, metaSize: 10, labelSize: 10, emptySize: 15,
-      maxToday: 3, maxOverdue: 1, maxTotalRows: 3, rowGap: 6, sectionGap: 4, headGap: 6 }
+  ? { pad: [10, 12, 8, 12], dateSize: 15, stampSize: 10, sectionSize: 10,
+      titleSize: 12, metaSize: 9, labelSize: 9, emptySize: 15,
+      maxToday: 5, maxOverdue: 5, maxTotalRows: 5, rowGap: 5, sectionGap: 3, headGap: 4 }
   : { pad: [16, 18, 14, 18], dateSize: 18, stampSize: 11, sectionSize: 11,
       titleSize: 14, metaSize: 11, labelSize: 11, emptySize: 17,
       maxToday: 6, maxOverdue: 2, maxTotalRows: 6, rowGap: 9, sectionGap: 5, headGap: 10 };
@@ -220,7 +220,7 @@ function addTypeLabel(stack, type) {
   return t;
 }
 
-function addItemRow(col, item, now, isOverdueRow) {
+function addItemRow(col, item, now, isOverdueRow, sizes) {
   const due = new Date(item.due);
   const row = col.addStack();
   row.layoutHorizontally();
@@ -229,18 +229,46 @@ function addItemRow(col, item, now, isOverdueRow) {
   row.addSpacer(7);
   const texts = row.addStack();
   texts.layoutVertically();
-  addText(texts, item.title, Font.semiboldSystemFont(LAYOUT.titleSize), THEME.text, { lineLimit: 1, minScale: 0.85 });
+  addText(texts, item.title, Font.semiboldSystemFont(sizes ? sizes.title : LAYOUT.titleSize), THEME.text, { lineLimit: 1, minScale: 0.85 });
   const meta = item.type === 'vacation'
     ? (item.endDate && !sameDay(due, item.endDate)
         ? `${item.course} · ${fmtDayShort(due)}-${fmtDayShort(item.endDate)} · ${item.dayCount} days`
         : `${item.course} · ${fmtDayShort(due)}`)
     : isOverdueRow
     ? `${item.course} · was due ${fmtDayShort(due)} ${fmtTime(due)}`
-    : `${item.course} · due ${fmtTime(due)}`;
-  addText(texts, meta, Font.systemFont(LAYOUT.metaSize), isOverdueRow ? THEME.overdue : THEME.muted, { lineLimit: 1, minScale: 0.85 });
-  col.addSpacer(LAYOUT.rowGap);
+    : sameDay(due, now)
+    ? `${item.course} · due ${fmtTime(due)}`
+    : `${item.course} · ${fmtDayShort(due)} ${fmtTime(due)}`;
+  addText(texts, meta, Font.systemFont(sizes ? sizes.meta : LAYOUT.metaSize), isOverdueRow ? THEME.overdue : THEME.muted, { lineLimit: 1, minScale: 0.85 });
+  col.addSpacer(sizes ? sizes.gap : LAYOUT.rowGap);
 }
 
+
+// Medium grid: 2 assignments on the left, 3 on the right, 5 visible.
+// Entries are { item, isOverdueRow } in priority order (overdue first,
+// then due today), filled down the left column, then the right. Left
+// cells get slightly larger type since there are only two of them.
+// Plain colored bold labels, no pills.
+function addAssignmentGrid(widget, entries, now) {
+  const grid = widget.addStack();
+  grid.layoutHorizontally();
+  grid.topAlignContent();
+  const specs = [
+    { width: 158, capacity: 2, sizes: { title: 13, meta: 9, gap: 9 } },
+    { width: 142, capacity: 3, sizes: { title: 11, meta: 8, gap: 5 } },
+  ];
+  const cols = specs.map((spec, c) => {
+    if (c > 0) grid.addSpacer(10);
+    const col = grid.addStack();
+    col.layoutVertically();
+    col.size = new Size(spec.width, 0);
+    return col;
+  });
+  entries.slice(0, 5).forEach((entry, i) => {
+    const c = i < specs[0].capacity ? 0 : 1;
+    addItemRow(cols[c], entry.item, now, entry.isOverdueRow, specs[c].sizes);
+  });
+}
 
 // Collapse consecutive same-name vacation days into one range row, so a
 // week of "Winter break" is one line: Winter break · Mon-Sat.
@@ -295,19 +323,8 @@ async function buildWidget() {
 
   const df = new DateFormatter();
   df.dateFormat = IS_SMALL ? "EEE, MMM d" : "EEEE, MMMM d";
-  const stampStr = stamp ? `${fromCache ? "Cached" : "Updated"} ${fmtTime(stamp)}` : "Feed unavailable";
-  if (IS_MEDIUM) {
-    // One header row on medium: the phone's medium slot is short, so the
-    // date and stamp share a line instead of stacking.
-    const headRow = widget.addStack();
-    headRow.layoutHorizontally();
-    addText(headRow, df.string(now), Font.boldSystemFont(LAYOUT.dateSize), THEME.header, { lineLimit: 1, minScale: 0.9 });
-    headRow.addSpacer();
-    addText(headRow, stampStr, Font.systemFont(LAYOUT.stampSize), THEME.muted, { lineLimit: 1 });
-  } else {
-    addText(widget, df.string(now), Font.boldSystemFont(LAYOUT.dateSize), THEME.header, { lineLimit: 1, minScale: 0.9 });
-    addText(widget, stampStr, Font.systemFont(LAYOUT.stampSize), THEME.muted, { lineLimit: 1 });
-  }
+  // No updated-time stamp (Nathan, Dec 28): date only.
+  addText(widget, df.string(now), Font.boldSystemFont(LAYOUT.dateSize), THEME.header, { lineLimit: 1, minScale: 0.9 });
   widget.addSpacer(LAYOUT.headGap);
 
   const items = (feed?.items || []).map((it) => ({ ...it, dueDate: new Date(it.due) }))
@@ -342,24 +359,41 @@ async function buildWidget() {
     const sched = collapseVacation(items.filter((it) => it.dueDate >= now));
     addText(widget, 'VACATION', Font.boldSystemFont(LAYOUT.sectionSize), THEME.accent, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
-    for (const it of sched.slice(0, LAYOUT.maxTotalRows)) addItemRow(widget, it, now, false);
-    if (sched.length > LAYOUT.maxTotalRows) {
-      addText(widget, `+${sched.length - LAYOUT.maxTotalRows} more`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
+    for (const it of sched.slice(0, IS_MEDIUM ? 3 : LAYOUT.maxTotalRows)) addItemRow(widget, it, now, false);
+    if (sched.length > (IS_MEDIUM ? 3 : LAYOUT.maxTotalRows)) {
+      addText(widget, `+${sched.length - (IS_MEDIUM ? 3 : LAYOUT.maxTotalRows)} more`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
     }
+  } else if (feed && IS_MEDIUM && (overdue.length > 0 || today.length > 0)) {
+    // Medium: one combined 2x2 grid, overdue first, then due today.
+    const entries = [
+      ...overdue.map((item) => ({ item, isOverdueRow: true })),
+      ...today.map((item) => ({ item, isOverdueRow: false })),
+    ];
+    const head = [
+      overdue.length > 0 ? `OVERDUE · ${overdue.length}` : null,
+      today.length > 0 ? `DUE TODAY · ${today.length}` : null,
+      entries.length > 5 ? `+${entries.length - 5} more` : null,
+    ].filter(Boolean).join('   ');
+    addText(widget, head, Font.boldSystemFont(LAYOUT.sectionSize),
+      overdue.length > 0 ? THEME.overdue : THEME.accent, { lineLimit: 1 });
+    widget.addSpacer(LAYOUT.sectionGap);
+    addAssignmentGrid(widget, entries, now);
   } else if (feed && overdue.length > 0) {
     addText(widget, `OVERDUE · ${overdue.length}`, Font.boldSystemFont(LAYOUT.sectionSize), THEME.overdue, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
     for (const it of overdueShown) addItemRow(widget, it, now, true);
   }
 
-  if (feed && feed.mode !== 'vacation' && today.length > 0) {
+  if (feed && !IS_MEDIUM && feed.mode !== 'vacation' && today.length > 0) {
     addText(widget, `DUE TODAY · ${today.length}`, Font.boldSystemFont(LAYOUT.sectionSize), THEME.accent, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
     for (const it of todayShown) addItemRow(widget, it, now, false);
-  } else if (feed && feed.mode !== 'vacation' && overdue.length === 0) {
+  } else if (feed && feed.mode !== 'vacation' && overdue.length === 0 && !(IS_MEDIUM && today.length > 0)) {
     addText(widget, "All caught up", Font.boldSystemFont(LAYOUT.emptySize), THEME.text, { lineLimit: 1 });
     widget.addSpacer(4);
-    if (upcoming.length > 0) {
+    if (IS_MEDIUM && upcoming.length > 0) {
+      addAssignmentGrid(widget, upcoming.map((item) => ({ item, isOverdueRow: false })), now);
+    } else if (upcoming.length > 0) {
       const nx = upcoming[0];
       addText(widget, `Next: ${nx.title}`, Font.systemFont(LAYOUT.titleSize), THEME.text, { lineLimit: 1, minScale: 0.85 });
       addText(widget, `${nx.course} · ${fmtDayShort(nx.dueDate)} ${fmtTime(nx.dueDate)}`,
@@ -368,7 +402,7 @@ async function buildWidget() {
       addText(widget, "Nothing coming up.", Font.systemFont(LAYOUT.titleSize), THEME.muted, { lineLimit: 1 });
     }
   }
-  if (feed && feed.mode !== 'vacation' && hidden > 0) {
+  if (feed && !IS_MEDIUM && feed.mode !== 'vacation' && hidden > 0) {
     widget.addSpacer(LAYOUT.sectionGap);
     addText(widget, `+${hidden} more`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
   }
