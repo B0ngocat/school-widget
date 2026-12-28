@@ -231,12 +231,33 @@ function addItemRow(col, item, now, isOverdueRow) {
   texts.layoutVertically();
   addText(texts, item.title, Font.semiboldSystemFont(LAYOUT.titleSize), THEME.text, { lineLimit: 1, minScale: 0.85 });
   const meta = item.type === 'vacation'
-    ? `${item.course} · ${fmtDayShort(due)}`
+    ? (item.endDate && !sameDay(due, item.endDate)
+        ? `${item.course} · ${fmtDayShort(due)}-${fmtDayShort(item.endDate)} · ${item.dayCount} days`
+        : `${item.course} · ${fmtDayShort(due)}`)
     : isOverdueRow
     ? `${item.course} · was due ${fmtDayShort(due)} ${fmtTime(due)}`
     : `${item.course} · due ${fmtTime(due)}`;
   addText(texts, meta, Font.systemFont(LAYOUT.metaSize), isOverdueRow ? THEME.overdue : THEME.muted, { lineLimit: 1, minScale: 0.85 });
   col.addSpacer(LAYOUT.rowGap);
+}
+
+
+// Collapse consecutive same-name vacation days into one range row, so a
+// week of "Winter break" is one line: Winter break · Mon-Sat.
+function collapseVacation(items) {
+  const out = [];
+  for (const it of items) {
+    const last = out[out.length - 1];
+    const prevEnd = last && (last.endDate || last.dueDate);
+    const gapDays = prevEnd ? Math.round((it.dueDate - prevEnd) / 86400000) : 99;
+    if (last && last.title === it.title && last.course === it.course && gapDays <= 1) {
+      last.endDate = it.dueDate;
+      last.dayCount = (last.dayCount || 1) + 1;
+    } else {
+      out.push({ ...it, dayCount: 1 });
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -250,13 +271,10 @@ async function buildWidget() {
   const now = new Date();
   // Feed + weather (large only) load in parallel.
   const feedPromise = loadFeed();
-  const wxPromise = (!IS_SMALL && !IS_MEDIUM)
-    ? (async () => loadWeather(await pickLocation()))()
-    : Promise.resolve(null);
+  const wxPromise = (async () => loadWeather(await pickLocation()))();
   const [{ feed, stamp, fromCache }, wx] = await Promise.all([feedPromise, wxPromise]);
 
-  // One-line weather strip on top, large only: condition icon, temp,
-  // feels-like, UV. Small/medium are too short — homework only there.
+  // One-line weather strip on top, all sizes (compact on small/medium).
   if (wx && wx.current) {
     const cur = wx.current;
     const cond = weatherForCode(cur.weather_code, cur.is_day === 0);
@@ -321,12 +339,12 @@ async function buildWidget() {
   // Vacation mode (feed.mode === 'vacation'): daily schedule rows,
   // today first then upcoming days. No OVERDUE/DUE TODAY sections.
   if (feed && feed.mode === 'vacation') {
-    const sched = items.filter((it) => it.dueDate >= now);
+    const sched = collapseVacation(items.filter((it) => it.dueDate >= now));
     addText(widget, 'VACATION', Font.boldSystemFont(LAYOUT.sectionSize), THEME.accent, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
     for (const it of sched.slice(0, LAYOUT.maxTotalRows)) addItemRow(widget, it, now, false);
     if (sched.length > LAYOUT.maxTotalRows) {
-      addText(widget, `+${sched.length - LAYOUT.maxTotalRows} more days`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
+      addText(widget, `+${sched.length - LAYOUT.maxTotalRows} more`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
     }
   } else if (feed && overdue.length > 0) {
     addText(widget, `OVERDUE · ${overdue.length}`, Font.boldSystemFont(LAYOUT.sectionSize), THEME.overdue, { lineLimit: 1 });
