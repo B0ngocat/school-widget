@@ -17,7 +17,8 @@
 const CONFIG = {
   // Public feed URL. Assignment titles + due dates only; no grades, no names.
   feedUrl: "https://b0ngocat.github.io/school-widget/today.json",
-  // Aggregate-only Fillscribe stats (MRR, sub counts). No auth, no customer data.
+  // Fillscribe stats (MRR, sub counts). Token lives in Scriptable Keychain
+  // ("fillscribe_stats_token"), never in this public file. First in-app run prompts for it.
   fillscribeUrl: "https://fillscribe.com/api/public-stats",
   // Verified coordinates (geocoded Nov 2026) for the weather strip.
   home:   { name: "Aventura",   tag: "Home",     lat: 25.97063, lon: -80.12587 },
@@ -138,11 +139,43 @@ async function loadFeed() {
 
 // Fillscribe notable stats for the medium right column when it would
 // otherwise be empty (break, all caught up, 2 or fewer assignments).
+const FILLS_TOKEN_KEY = "fillscribe_stats_token";
+
+async function fillscribeToken() {
+  try {
+    if (typeof Keychain !== 'undefined' && Keychain.contains(FILLS_TOKEN_KEY)) {
+      const saved = Keychain.get(FILLS_TOKEN_KEY);
+      if (saved) return saved.trim();
+    }
+  } catch (e) { /* fall through to prompt */ }
+  // Widgets cannot prompt; only an in-app run can collect the token.
+  const inApp = typeof config !== 'undefined' && config.runsInApp;
+  if (!inApp || typeof Alert === 'undefined') return null;
+  const alert = new Alert();
+  alert.title = "Fillscribe stats token";
+  alert.message = "Paste the token Scout sent you. It is saved in Keychain, not in the widget code.";
+  alert.addTextField("token");
+  alert.addAction("Save");
+  alert.addCancelAction("Later");
+  if ((await alert.presentAlert()) !== 0) return null;
+  const token = (alert.textFieldValue(0) || "").trim();
+  if (!token) return null;
+  try { Keychain.set(FILLS_TOKEN_KEY, token); } catch (e) { /* use it this run anyway */ }
+  return token;
+}
+
 async function loadFillscribe() {
+  const token = await fillscribeToken();
+  if (!token) return { setup: true };
   try {
     const req = new Request(CONFIG.fillscribeUrl);
     req.timeoutInterval = 15;
+    req.headers = { "X-Stats-Token": token };
     const stats = await req.loadJSON();
+    if (stats && stats.error === "unauthorized") {
+      try { Keychain.remove(FILLS_TOKEN_KEY); } catch (e) { /* next in-app run re-prompts */ }
+      return { setup: true, badToken: true };
+    }
     if (!stats || typeof stats.active !== 'number') throw new Error("stats shape");
     writeCache(CACHE_FILLS, { savedAt: new Date().toISOString(), stats });
     return stats;
@@ -273,6 +306,13 @@ function addItemRow(col, item, now, isOverdueRow, sizes) {
 function addFillscribeStats(col, stats) {
   addText(col, "FILLSCRIBE", Font.boldSystemFont(10), THEME.accent, { lineLimit: 1 });
   col.addSpacer(3);
+  if (stats.setup) {
+    addText(col, stats.badToken ? "token rejected" : "token needed",
+      Font.boldSystemFont(13), THEME.text, { lineLimit: 1 });
+    addText(col, "open in Scriptable,", Font.systemFont(11), THEME.muted, { lineLimit: 1 });
+    addText(col, "paste stats token", Font.systemFont(11), THEME.muted, { lineLimit: 1 });
+    return;
+  }
   const mrr = stats.mrr_cents != null ? `$${(stats.mrr_cents / 100).toFixed(2)}` : "—";
   addText(col, `${mrr} MRR`, Font.boldSystemFont(16), THEME.text, { lineLimit: 1, minScale: 0.85 });
   col.addSpacer(2);
