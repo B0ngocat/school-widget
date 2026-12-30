@@ -17,8 +17,9 @@
 const CONFIG = {
   // Public feed URL. Assignment titles + due dates only; no grades, no names.
   feedUrl: "https://b0ngocat.github.io/school-widget/today.json",
-  // Fillscribe stats (MRR, sub counts). Token lives in Scriptable Keychain
-  // ("fillscribe_stats_token"), never in this public file. First in-app run prompts for it.
+  // Fillscribe stats (MRR, sub counts). Token comes from the widget's
+  // Parameter field first (visible in widget config), then Scriptable
+  // Keychain ("fillscribe_stats_token"), then an in-app prompt. Never in this file.
   fillscribeUrl: "https://fillscribe.com/api/public-stats",
   // Verified coordinates (geocoded Nov 2026) for the weather strip.
   home:   { name: "Aventura",   tag: "Home",     lat: 25.97063, lon: -80.12587 },
@@ -150,6 +151,13 @@ function fillscribeToken() {
 }
 
 async function collectFillscribeToken() {
+  // 1) Widget Parameter field (long-press widget > Edit Widget > Parameter).
+  //    Nathan's choice: simpler than the prompt, but visible in widget config.
+  try {
+    const param = (typeof args !== 'undefined' && args) ? args.widgetParameter : null;
+    if (typeof param === 'string' && param.trim()) return param.trim();
+  } catch (e) { /* fall through to Keychain */ }
+  // 2) Keychain, saved by a previous prompt or a validated Parameter token.
   try {
     if (typeof Keychain !== 'undefined' && Keychain.contains(FILLS_TOKEN_KEY)) {
       const saved = Keychain.get(FILLS_TOKEN_KEY);
@@ -161,7 +169,7 @@ async function collectFillscribeToken() {
   if (!inApp || typeof Alert === 'undefined') return null;
   const alert = new Alert();
   alert.title = "Fillscribe stats token";
-  alert.message = "Paste the token Scout sent you. It is saved in Keychain, not in the widget code.";
+  alert.message = "Paste the token Scout sent you, or put it in the widget Parameter field instead. It is saved in Keychain, not in the widget code.";
   alert.addTextField("token");
   alert.addAction("Save");
   alert.addCancelAction("Later");
@@ -185,6 +193,9 @@ async function loadFillscribe() {
       return { setup: true, badToken: true };
     }
     if (!stats || typeof stats.active !== 'number') throw new Error("stats shape");
+    // Token validated: stash it in Keychain so stats keep working even
+    // if the widget Parameter is later cleared.
+    try { Keychain.set(FILLS_TOKEN_KEY, token); } catch (e) { /* Parameter still works */ }
     writeCache(CACHE_FILLS, { savedAt: new Date().toISOString(), stats });
     return stats;
   } catch (e) {
@@ -317,8 +328,8 @@ function addFillscribeStats(col, stats) {
   if (stats.setup) {
     addText(col, stats.badToken ? "token rejected" : "token needed",
       Font.boldSystemFont(13), THEME.text, { lineLimit: 1 });
-    addText(col, "open in Scriptable,", Font.systemFont(11), THEME.muted, { lineLimit: 1 });
-    addText(col, "paste stats token", Font.systemFont(11), THEME.muted, { lineLimit: 1 });
+    addText(col, "paste token in", Font.systemFont(11), THEME.muted, { lineLimit: 1 });
+    addText(col, "widget Parameters", Font.systemFont(11), THEME.muted, { lineLimit: 1 });
     return;
   }
   const mrr = stats.mrr_cents != null ? `$${(stats.mrr_cents / 100).toFixed(2)}` : "—";
