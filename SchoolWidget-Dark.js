@@ -17,6 +17,8 @@
 const CONFIG = {
   // Public feed URL. Assignment titles + due dates only; no grades, no names.
   feedUrl: "https://b0ngocat.github.io/school-widget/today.json",
+  // Aggregate-only Fillscribe stats (MRR, sub counts). No auth, no customer data.
+  fillscribeUrl: "https://fillscribe.com/api/public-stats",
   // Verified coordinates (geocoded Nov 2026) for the weather strip.
   home:   { name: "Aventura",   tag: "Home",     lat: 25.97063, lon: -80.12587 },
   school: { name: "Plantation", tag: "Heritage", lat: 26.11984, lon: -80.30883 },
@@ -67,6 +69,7 @@ const THEME = {
 const TYPE_LABEL = { homework: "HW", test: "TEST", quiz: "QUIZ", project: "PROJ", vacation: "VAC" };
 const CACHE_FEED = "school-widget-feed.json";
 const CACHE_WEATHER = "school-widget-weather.json";
+const CACHE_FILLS = "school-widget-fillscribe.json";
 
 // ---------------------------------------------------------------------------
 // Small helpers
@@ -130,6 +133,22 @@ async function loadFeed() {
       return { feed: cached.feed, stamp: new Date(cached.savedAt), fromCache: true };
     }
     return { feed: null, stamp: null, fromCache: false };
+  }
+}
+
+// Fillscribe notable stats for the medium right column when it would
+// otherwise be empty (break, all caught up, 2 or fewer assignments).
+async function loadFillscribe() {
+  try {
+    const req = new Request(CONFIG.fillscribeUrl);
+    req.timeoutInterval = 15;
+    const stats = await req.loadJSON();
+    if (!stats || typeof stats.active !== 'number') throw new Error("stats shape");
+    writeCache(CACHE_FILLS, { savedAt: new Date().toISOString(), stats });
+    return stats;
+  } catch (e) {
+    const cached = readCache(CACHE_FILLS);
+    return cached && cached.stats ? cached.stats : null;
   }
 }
 
@@ -250,7 +269,22 @@ function addItemRow(col, item, now, isOverdueRow, sizes) {
 // then due today), filled down the left column, then the right. Left
 // cells get slightly larger type since there are only two of them.
 // Plain colored bold labels, no pills.
-function addAssignmentGrid(widget, entries, now) {
+// Right-column Fillscribe stats: MRR, active/trialing, past due, new today.
+function addFillscribeStats(col, stats) {
+  addText(col, "FILLSCRIBE", Font.boldSystemFont(10), THEME.accent, { lineLimit: 1 });
+  col.addSpacer(3);
+  const mrr = stats.mrr_cents != null ? `$${(stats.mrr_cents / 100).toFixed(2)}` : "—";
+  addText(col, `${mrr} MRR`, Font.boldSystemFont(16), THEME.text, { lineLimit: 1, minScale: 0.85 });
+  col.addSpacer(2);
+  addText(col, `${stats.active} active · ${stats.trialing ?? 0} trial`,
+    Font.systemFont(11), THEME.muted, { lineLimit: 1, minScale: 0.85 });
+  if (stats.past_due > 0) {
+    addText(col, `${stats.past_due} past due`, Font.semiboldSystemFont(11), THEME.overdue, { lineLimit: 1 });
+  }
+  addText(col, `+${stats.new_today ?? 0} today`, Font.systemFont(11), THEME.muted, { lineLimit: 1 });
+}
+
+function addAssignmentGrid(widget, entries, now, stats) {
   const grid = widget.addStack();
   grid.layoutHorizontally();
   grid.topAlignContent();
@@ -269,6 +303,9 @@ function addAssignmentGrid(widget, entries, now) {
     const c = i < specs[0].capacity ? 0 : 1;
     addItemRow(cols[c], entry.item, now, entry.isOverdueRow, specs[c].sizes);
   });
+  // Right column empty (2 or fewer entries): Fillscribe stats fill it.
+  if (entries.length <= specs[0].capacity && stats) addFillscribeStats(cols[1], stats);
+  return cols;
 }
 
 // Collapse consecutive same-name vacation days into one range row, so a
@@ -301,7 +338,8 @@ async function buildWidget() {
   // Feed + weather (large only) load in parallel.
   const feedPromise = loadFeed();
   const wxPromise = (async () => loadWeather(await pickLocation()))();
-  const [{ feed, stamp, fromCache }, wx] = await Promise.all([feedPromise, wxPromise]);
+  const fillsPromise = IS_MEDIUM ? loadFillscribe() : Promise.resolve(null);
+  const [{ feed, stamp, fromCache }, wx, fillsStats] = await Promise.all([feedPromise, wxPromise, fillsPromise]);
 
   // One-line weather strip on top, all sizes (compact on small/medium).
   if (wx && wx.current) {
@@ -360,9 +398,14 @@ async function buildWidget() {
     const sched = collapseVacation(items.filter((it) => it.dueDate >= now));
     addText(widget, 'VACATION', Font.boldSystemFont(LAYOUT.sectionSize), THEME.accent, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
-    for (const it of sched.slice(0, IS_MEDIUM ? 3 : LAYOUT.maxTotalRows)) addItemRow(widget, it, now, false);
-    if (sched.length > (IS_MEDIUM ? 3 : LAYOUT.maxTotalRows)) {
-      addText(widget, `+${sched.length - (IS_MEDIUM ? 3 : LAYOUT.maxTotalRows)} more`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
+    if (IS_MEDIUM) {
+      // Break: schedule left (2), Fillscribe stats right.
+      addAssignmentGrid(widget, sched.slice(0, 2).map((item) => ({ item, isOverdueRow: false })), now, fillsStats);
+    } else {
+      for (const it of sched.slice(0, LAYOUT.maxTotalRows)) addItemRow(widget, it, now, false);
+    }
+    if (!IS_MEDIUM && sched.length > LAYOUT.maxTotalRows) {
+      addText(widget, `+${sched.length - LAYOUT.maxTotalRows} more`, Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
     }
   } else if (feed && IS_MEDIUM && (overdue.length > 0 || today.length > 0)) {
     // Medium: one combined 2x2 grid, overdue first, then due today.
@@ -378,7 +421,7 @@ async function buildWidget() {
     addText(widget, head, Font.boldSystemFont(LAYOUT.sectionSize),
       overdue.length > 0 ? THEME.overdue : THEME.accent, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
-    addAssignmentGrid(widget, entries, now);
+    addAssignmentGrid(widget, entries, now, fillsStats);
   } else if (feed && overdue.length > 0) {
     addText(widget, `OVERDUE · ${overdue.length}`, Font.boldSystemFont(LAYOUT.sectionSize), THEME.overdue, { lineLimit: 1 });
     widget.addSpacer(LAYOUT.sectionGap);
@@ -393,12 +436,14 @@ async function buildWidget() {
     addText(widget, "All caught up", Font.boldSystemFont(LAYOUT.emptySize), THEME.text, { lineLimit: 1 });
     widget.addSpacer(4);
     if (IS_MEDIUM && upcoming.length > 0) {
-      addAssignmentGrid(widget, upcoming.map((item) => ({ item, isOverdueRow: false })), now);
+      addAssignmentGrid(widget, upcoming.map((item) => ({ item, isOverdueRow: false })), now, fillsStats);
     } else if (upcoming.length > 0) {
       const nx = upcoming[0];
       addText(widget, `Next: ${nx.title}`, Font.systemFont(LAYOUT.titleSize), THEME.text, { lineLimit: 1, minScale: 0.85 });
       addText(widget, `${nx.course} · ${fmtDayShort(nx.dueDate)} ${fmtTime(nx.dueDate)}`,
         Font.systemFont(LAYOUT.metaSize), THEME.muted, { lineLimit: 1 });
+    } else if (IS_MEDIUM && fillsStats) {
+      addAssignmentGrid(widget, [], now, fillsStats);
     } else {
       addText(widget, "Nothing coming up.", Font.systemFont(LAYOUT.titleSize), THEME.muted, { lineLimit: 1 });
     }
