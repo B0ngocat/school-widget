@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-29T21:39:23-05:00",
-  "date": "2026-12-29",
+  "generated_at": "2026-12-30T05:39:33-05:00",
+  "date": "2026-12-30",
   "mode": "vacation",
   "window": {
-    "from": "2026-12-29",
+    "from": "2026-12-30",
     "to": "2027-01-03"
   },
   "items": [
-    {
-      "id": "vacation-2026-12-29",
-      "title": "Winter break",
-      "course": "Break",
-      "type": "vacation",
-      "due": "2026-12-29T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2026-12-30",
       "title": "Winter break",
