@@ -141,7 +141,15 @@ async function loadFeed() {
 // otherwise be empty (break, all caught up, 2 or fewer assignments).
 const FILLS_TOKEN_KEY = "fillscribe_stats_token";
 
-async function fillscribeToken() {
+let fillsTokenPromise = null;
+function fillscribeToken() {
+  // Memoized so the in-app startup check and the medium stats load
+  // share one prompt instead of asking twice in the same run.
+  if (!fillsTokenPromise) fillsTokenPromise = collectFillscribeToken();
+  return fillsTokenPromise;
+}
+
+async function collectFillscribeToken() {
   try {
     if (typeof Keychain !== 'undefined' && Keychain.contains(FILLS_TOKEN_KEY)) {
       const saved = Keychain.get(FILLS_TOKEN_KEY);
@@ -375,6 +383,12 @@ async function buildWidget() {
   widget.setPadding(...LAYOUT.pad);
 
   const now = new Date();
+  // In-app runs default to the large layout, where Fillscribe stats
+  // never load, so collect the token up front regardless of family.
+  // Widget runs cannot prompt and skip this entirely.
+  if (typeof config !== 'undefined' && config.runsInApp) {
+    await fillscribeToken();
+  }
   // Feed + weather (large only) load in parallel.
   const feedPromise = loadFeed();
   const wxPromise = (async () => loadWeather(await pickLocation()))();
