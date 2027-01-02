@@ -1,21 +1,12 @@
 {
-  "generated_at": "2027-01-01T21:39:22-05:00",
-  "date": "2027-01-01",
+  "generated_at": "2027-01-02T05:39:17-05:00",
+  "date": "2027-01-02",
   "mode": "vacation",
   "window": {
-    "from": "2027-01-01",
+    "from": "2027-01-02",
     "to": "2027-01-03"
   },
   "items": [
-    {
-      "id": "vacation-2027-01-01",
-      "title": "Winter break",
-      "course": "Break",
-      "type": "vacation",
-      "due": "2027-01-01T23:59:00-05:00",
-      "status": "unknown",
-      "isOverdue": false
-    },
     {
       "id": "vacation-2027-01-02",
       "title": "Winter break",
